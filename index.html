@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pendaftaran Mahasiswa</title>
+
+<style>
+
+body{
+    font-family:Tahoma;
+    background:#eeeeee;
+}
+
+.kotak{
+    width:900px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border:1px solid gray;
+}
+
+h2{
+    text-align:center;
+    color:rgb(6, 6, 10);
+}
+
+.form{
+    margin-bottom:20px;
+}
+
+.form table td{
+    padding:6px;
+}
+
+input, select{
+    padding:5px;
+}
+
+.tombol{
+    background:rgb(9, 9, 12);
+    color:white;
+    border:none;
+    padding:7px 15px;
+}
+
+.reset{
+    background:red;
+    color:white;
+    border:none;
+    padding:7px 15px;
+}
+
+table.data{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table.data th{
+    background:#d9edf7;
+}
+
+table.data th,
+table.data td{
+    border:1px solid black;
+    padding:8px;
+    text-align:center;
+}
+
+.keterangan{
+    margin-top:20px;
+}
+
+.keterangan td{
+    padding:10px;
+    vertical-align:top;
+}
+
+.box{
+    border:1px solid gray;
+    padding:10px;
+    background:#f9f9f9;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="kotak">
+
+<h2>DATA PENDAFTARAN MAHASISWA BARU</h2>
+
+<div class="form">
+
+<form id="formPendaftar">
+
+<table>
+
+<tr>
+<td>Kode Pendaftaran</td>
+<td>:</td>
+<td><input type="text" id="kode"></td>
+</tr>
+
+<tr>
+<td>Nama Pendaftar</td>
+<td>:</td>
+<td><input type="text" id="nama"></td>
+</tr>
+
+<tr>
+<td>Jenis Kelamin</td>
+<td>:</td>
+<td>
+<input type="radio" name="jk" value="L"> Laki-Laki
+<input type="radio" name="jk" value="P"> Perempuan
+</td>
+</tr>
+
+<tr>
+<td>Tempat Lahir</td>
+<td>:</td>
+<td><input type="text" id="tempat"></td>
+</tr>
+
+<tr>
+<td>Tanggal Lahir</td>
+<td>:</td>
+<td><input type="date" id="tgl"></td>
+</tr>
+
+<tr>
+<td>Pekerjaan Ortu</td>
+<td>:</td>
+<td>
+<select id="ortu">
+<option>Pilih</option>
+<option>PNS</option>
+<option>Petani</option>
+<option>Guru</option>
+<option>Wiraswasta</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Nilai Matematika</td>
+<td>:</td>
+<td><input type="number" id="mat"></td>
+</tr>
+
+<tr>
+<td>Nilai Inggris</td>
+<td>:</td>
+<td><input type="number" id="ing"></td>
+</tr>
+
+<tr>
+<td>Nilai Umum</td>
+<td>:</td>
+<td><input type="number" id="umum"></td>
+</tr>
+
+<tr>
+<td colspan="3" align="center">
+
+<button type="button" class="tombol" onclick="tambahData()">
+Simpan
+</button>
+
+<button type="reset" class="reset">
+Reset
+</button>
+
+</td>
+</tr>
+
+</table>
+
+</form>
+
+</div>
+
+<table class="data">
+
+<tr>
+<th>Kode</th>
+<th>Nama</th>
+<th>JK</th>
+<th>Tempat</th>
+<th>Tanggal</th>
+<th>Ortu</th>
+<th>MAT</th>
+<th>ING</th>
+<th>UMUM</th>
+<th>Rata</th>
+<th>Keterangan</th>
+</tr>
+
+<tbody id="hasilData">
+
+</tbody>
+
+</table>
+
+<table class="keterangan" width="100%">
+
+<tr>
+
+<td width="50%">
+
+<div class="box">
+
+<b>Kode Tes :</b><br><br>
+
+A = Gedung A<br>
+B = Gedung B<br>
+V = Viktor
+
+</div>
+
+</td>
+
+<td width="50%">
+
+<div class="box">
+
+<b>Keterangan Nilai :</b><br><br>
+
+≥ 70 = Lulus<br>
+60 - 69 = Cadangan<br>
+&lt; 60 = Tidak Lulus
+
+</div>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+function tambahData(){
+
+var kode = document.getElementById("kode").value;
+var nama = document.getElementById("nama").value;
+var tempat = document.getElementById("tempat").value;
+var tgl = document.getElementById("tgl").value;
+var ortu = document.getElementById("ortu").value;
+
+var mat = parseFloat(document.getElementById("mat").value);
+var ing = parseFloat(document.getElementById("ing").value);
+var umum = parseFloat(document.getElementById("umum").value);
+
+var jk = document.querySelector('input[name="jk"]:checked').value;
+
+var rata = (mat + ing + umum) / 3;
+
+var ket = "";
+
+if(rata >= 70){
+    ket = "Lulus";
+}
+else if(rata >= 60){
+    ket = "Cadangan";
+}
+else{
+    ket = "Tidak";
+}
+
+document.getElementById("hasilData").innerHTML += `
+
+<tr>
+<td>${kode}</td>
+<td>${nama}</td>
+<td>${jk}</td>
+<td>${tempat}</td>
+<td>${tgl}</td>
+<td>${ortu}</td>
+<td>${mat}</td>
+<td>${ing}</td>
+<td>${umum}</td>
+<td>${rata.toFixed(2)}</td>
+<td>${ket}</td>
+</tr>
+
+`;
+
+document.getElementById("formPendaftar").reset();
+
+}
+
+</script>
+
+</body>
+</html>
